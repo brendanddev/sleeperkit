@@ -31,7 +31,7 @@ export const NFL_TEAMS = [
     "TB",
     "TEN",
     "WAS"
-];
+] as const;
 
 // A single abbreviated NFL team.
 export type NflTeam = typeof NFL_TEAMS[number];
@@ -83,7 +83,7 @@ export interface Roster {
     roster_id: number;
     players: string[];
     starters: string[];
-    reserve: string | null;
+    reserve: string[] | null;
     settings: RosterSettings;
 }
 
@@ -96,7 +96,7 @@ export interface User {
 
 export interface Player {
     player_id: string;
-    full_name: string;
+    full_name: string | null;
     first_name: string;
     last_name: string;
     team: NflTeam | null;
@@ -105,8 +105,8 @@ export interface Player {
     fantasy_positions: string[] | null;
     news_updated: number;
     search_full_name: string;
-    depth_chart_position: string | null
-    depth_chart_order: number;
+    depth_chart_position: string | null;
+    depth_chart_order: number | null;
     active: boolean;
     sport: string;
     rotowire_id: number | null;
@@ -134,4 +134,16 @@ export interface TrendingEntry {
 export interface TrendingPlayer {
     count: number;
     player: Player;
+}
+
+export type DepthChart = Record<string, string[]>;
+
+export interface MatchupEntry {
+    roster_id: number;
+    matchup_id: number | null;
+    players: string[];
+    players_points: Record<string, number>;
+    starters: string[];
+    starters_points: number[];
+    points: number;
 }

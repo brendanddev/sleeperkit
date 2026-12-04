@@ -1,9 +1,10 @@
 import { dirname, join } from "node:path";
 import { mkdir, stat, writeFile, readFile } from "node:fs/promises";
-import type { League, NflState, Player, Roster, TrendingEntry, TrendingPlayer, TrendingType, User } from "./types.js";
+import type { DepthChart, League, MatchupEntry, NflState, NflTeam, Player, Roster, TrendingEntry, TrendingPlayer, TrendingType, User } from "./types.js";
 
 const PLAYERS_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const SLEEPER_API = "https://api.sleeper.app/v1";
+const SLEEPER_PRIVATE_API = "https://api.sleeper.com";
 
 export interface SleeperClientOptions {
     // Base URL for the documented API. Rarely needs changing.
@@ -72,6 +73,14 @@ export class SleeperClient {
         return this.get<User[]>(`league/${leagueId}/users`);
     }
 
+    public async getUser(usernameOrId: string): Promise<User | undefined> {
+        return this.get<User>(`user/${usernameOrId}`);
+    }
+
+    public async getUserLeagues(userId: string, season: number): Promise<League[]> {
+        return this.get(`user/${userId}/leagues/nfl/${season}`);
+    }
+
     // Returns the full player map from the cheapest source available.
     // First check in memory, then file on disk, the network.
     public async getPlayers(forceRefresh = false): Promise<Record<string, Player>> {
@@ -110,6 +119,30 @@ export class SleeperClient {
             });
         }
         return trendingPlayers;
+    }
+
+    public async getWeeklyMatchups(leagueId: string, week: number): Promise<MatchupEntry[]> {
+        return this.get<MatchupEntry[]>(`league/${leagueId}/matchups/${week}`);
+    }
+
+    public async getMatchupPairs(leagueId: string, week: number): Promise<Record<number, MatchupEntry[]>> {
+        const matchupPairs: Record<number, MatchupEntry[]> = {};
+        const weeklyMatchups = await this.getWeeklyMatchups(leagueId, week);
+
+        for (const matchup of weeklyMatchups) {
+            if (!matchup.matchup_id) continue;
+            const rostersInMatchup = matchupPairs[matchup.matchup_id] ?? [];
+            rostersInMatchup.push(matchup);
+            matchupPairs[matchup.matchup_id] = rostersInMatchup;
+        }
+        return matchupPairs;
+    }
+
+    // Private, undocumented endpoints.
+
+
+    public async getDepthChart(team: NflTeam): Promise<DepthChart> {
+        return this.get<DepthChart>(`players/nfl/${team}/depth_chart`, SLEEPER_PRIVATE_API);
     }
 
 }

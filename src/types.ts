@@ -36,6 +36,9 @@ export const NFL_TEAMS = [
 // A single abbreviated NFL team.
 export type NflTeam = typeof NFL_TEAMS[number];
 
+export const FANTASY_POSITIONS = ["QB", "RB", "WR", "TE", "K", "DEF"] as const;
+export type FantasyPosition = typeof FANTASY_POSITIONS[number];
+
 export interface NflState {
     week: number;
     season_type: string;

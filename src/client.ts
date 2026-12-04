@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
 import { mkdir, stat, writeFile, readFile } from "node:fs/promises";
-import type { DepthChart, League, MatchupEntry, NflState, NflTeam, Player, Roster, TrendingEntry, TrendingPlayer, TrendingType, User } from "./types.js";
+import type { DepthChart, FantasyPosition, League, MatchupEntry, NflState, NflTeam, Player, Roster, TrendingEntry, TrendingPlayer, TrendingType, User } from "./types.js";
 
 const PLAYERS_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const SLEEPER_API = "https://api.sleeper.app/v1";
@@ -93,6 +93,11 @@ export class SleeperClient {
         const players = JSON.parse(playerData) as Record<string, Player>;
         this.playerCache = players;
         return players;
+    }
+
+    public async getPlayersByPosition(position: FantasyPosition): Promise<Player[]> {
+        const playerMap = await this.getPlayers();
+        return Object.values(playerMap).filter(player => player.team && player.fantasy_positions?.includes(position))
     }
 
     public async getPlayerById(playerId: string): Promise<Player | undefined> {

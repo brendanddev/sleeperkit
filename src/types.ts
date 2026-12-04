@@ -99,26 +99,39 @@ export interface Player {
     full_name: string;
     first_name: string;
     last_name: string;
-    team: NflTeam;
-    injury_status: string;
-    injury_body_part: string;
-    fantasy_positions: string[];
+    team: NflTeam | null;
+    injury_status: string | null;
+    injury_body_part: string | null;
+    fantasy_positions: string[] | null;
     news_updated: number;
     search_full_name: string;
+    depth_chart_position: string | null
     depth_chart_order: number;
     active: boolean;
     sport: string;
-    rotowire_id: number;
-    stats_id: number;
+    rotowire_id: number | null;
+    stats_id: number | null;
     status: string;
     espn_id: number | null;
-    fantasy_data_id: number;
-    age: number;
-    wish_id: number;
-    sportradar_id: string;
+    fantasy_data_id: number | null;
+    age: number | null;
+    birth_date: string | null;
+    swish_id: number | null;
+    sportradar_id: string | null;
     years_exp: number;
-    birth_date: string;
     position: string;
-    number: number;
+    number: number | null;
     practice_participation: string | null;
+}
+
+export type TrendingType = "add" | "drop";
+
+export interface TrendingEntry {
+    count: number;
+    player_id: string;
+}
+
+export interface TrendingPlayer {
+    count: number;
+    player: Player;
 }

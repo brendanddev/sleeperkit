@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
 import { mkdir, stat, writeFile, readFile } from "node:fs/promises";
-import type { League, NflState, Player, Roster, User } from "./types.js";
+import type { League, NflState, Player, Roster, TrendingEntry, TrendingPlayer, TrendingType, User } from "./types.js";
 
 const PLAYERS_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const SLEEPER_API = "https://api.sleeper.app/v1";
@@ -61,11 +61,11 @@ export class SleeperClient {
     }
 
     public async getLeague(leagueId: string): Promise<League | undefined> {
-        return this.get<League>(`/league/${leagueId}`);
+        return this.get<League>(`league/${leagueId}`);
     }
 
     public async getRosters(leagueId: string): Promise<Roster[]> {
-        return this.get<Roster[]>(`/league/${leagueId}/rosters`);
+        return this.get<Roster[]>(`league/${leagueId}/rosters`);
     }
 
     public async getUsers(leagueId: string): Promise<User[]> {
@@ -89,6 +89,27 @@ export class SleeperClient {
     public async getPlayerById(playerId: string): Promise<Player | undefined> {
         const playerMap = await this.getPlayers();
         return playerMap[playerId];
+    }
+
+    public async getTrendingPlayers(type: TrendingType, lookbackHours = 24, limit = 15): Promise<TrendingEntry[]> {
+        return this.get<TrendingEntry[]>(`players/nfl/trending/${type}?lookback_hours=${lookbackHours}&limit=${limit}`);
+    }
+
+    public async getTrendingWithPlayers(type: TrendingType, lookbackHours = 24, limit = 15): Promise<TrendingPlayer[]> {
+        const playerMap = await this.getPlayers();
+        const trendingEntries = await this.getTrendingPlayers(type, lookbackHours, limit);
+        const trendingPlayers: TrendingPlayer[] = [];
+
+        for (const trendingEntry of trendingEntries) {
+            const player = playerMap[trendingEntry.player_id];
+            if (!player) continue;
+
+            trendingPlayers.push({
+                count: trendingEntry.count,
+                player: player
+            });
+        }
+        return trendingPlayers;
     }
 
 }

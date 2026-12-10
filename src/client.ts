@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
 import { mkdir, stat, writeFile, readFile } from "node:fs/promises";
-import type { DepthChart, FantasyPosition, League, MatchupEntry, NflState, NflTeam, Player, Roster, TrendingEntry, TrendingPlayer, TrendingType, User } from "./types.js";
+import type { DepthChart, FantasyPosition, League, MatchupEntry, NflState, NflTeam, Player, Roster, ScheduleGame, TrendingEntry, TrendingPlayer, TrendingType, User } from "./types.js";
 
 const PLAYERS_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const SLEEPER_API = "https://api.sleeper.app/v1";
@@ -148,6 +148,15 @@ export class SleeperClient {
 
     public async getDepthChart(team: NflTeam): Promise<DepthChart> {
         return this.get<DepthChart>(`players/nfl/${team}/depth_chart`, SLEEPER_PRIVATE_API);
+    }
+
+    public async getNflSchedule(seasonType: string, season: number): Promise<ScheduleGame[]> {
+        return this.get<ScheduleGame[]>(`schedule/nfl/${seasonType}/${season}`, SLEEPER_PRIVATE_API);
+    }
+
+    // In progres...
+    public async getPlayerSeasonStats(playerId: string, seasonType = "regular", season: number) {
+        return this.get(`stats/nfl/player/${playerId}?season_type=${seasonType}&season=${season}`, SLEEPER_PRIVATE_API);
     }
 
 }

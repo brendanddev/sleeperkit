@@ -150,3 +150,14 @@ export interface MatchupEntry {
     starters_points: number[];
     points: number;
 }
+
+export type ScheduleGameStatus = "complete" | "pre_game";
+
+export interface ScheduleGame {
+    game_id: string;
+    status: ScheduleGameStatus;
+    date: string;
+    week: number;
+    home: NflTeam;
+    away: NflTeam;
+}

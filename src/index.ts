@@ -6,11 +6,11 @@ const LEAGUE_ID = "1395543914030596096";
 const PUKA_PID = "9493";
 
 async function main() {
-    const players = await client.getPlayers();
-    console.log(new Set(Object.values(players).map(p => p.status)));
+    const playerSeasonStats = await client.getPlayerSeasonStats(PUKA_PID, "regular", 2026);
+    console.log(playerSeasonStats);
 
-    const playersByPos = await client.getPlayersByPosition("QB");
-    console.log(playersByPos.length);
+    // const scheduledGames = await client.getNflSchedule("regular", 2026);
+    // console.log(scheduledGames);
 }
 
 main();

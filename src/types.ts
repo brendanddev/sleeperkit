@@ -198,3 +198,26 @@ export interface PlayerStatsEntry {
     game_id: string | null;
     is_away_team?: boolean;
 }
+
+export interface RosterPercentages {
+    owned: number;
+    started: number;
+}
+
+export type TransactionType = "free_agent" | "waiver" | "trade" | "commissioner";
+
+export interface Transaction {
+    status: string;
+    type: TransactionType;
+    created: number;
+    leg: number;
+    creator: string;
+    transaction_id: string;
+    adds: Record<string, number> | null;
+    drops: Record<string, number> | null;
+    roster_ids: number[];
+    status_updated: number;
+    waiver_budget: number[];
+}
+
+export interface BracketMatch { }

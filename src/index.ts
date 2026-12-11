@@ -6,26 +6,14 @@ const LEAGUE_ID = "1395543914030596096";
 const PUKA_PID = "9493";
 
 async function main() {
-    const research = await client.getResearch("regular", 2026, 12);
-    console.log(research);
+    const playoffPicture = await client.getPlayoffPicture(LEAGUE_ID);
+    console.log(playoffPicture);
 
-    // const playerWeekProjections = await client.getPlayerWeekProjections(PUKA_PID, "regular", 2026);
-    // console.log(playerWeekProjections?.['1']);
-    
-    // const playerWeekStats = await client.getPlayerWeekStats(PUKA_PID, "regular", 2026);
-    // if (!playerWeekStats) console.log(`Error!`);
-    
-    // console.log(playerWeekStats?.['1']?.player_id);
+    // const transactions = await client.getLeagueTransactions(LEAGUE_ID, 13);
+    // console.log(transactions);
 
-    // const playerSeasonStats = await client.getPlayerSeasonStats(PUKA_PID, "regular", 2026);
-    // console.log(playerSeasonStats?.player_id);
-    // console.log(playerSeasonStats?.stats);
-    // console.log(playerSeasonStats?.player.team);
-
-
-
-    // const scheduledGames = await client.getNflSchedule("regular", 2026);
-    // console.log(scheduledGames);
+    // const research = await client.getRosterPercentages("regular", 2026, 12);
+    // console.log(research);
 }
 
 main();

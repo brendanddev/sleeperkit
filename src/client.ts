@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
 import { mkdir, stat, writeFile, readFile } from "node:fs/promises";
-import type { DepthChart, FantasyPosition, League, MatchupEntry, NflState, NflTeam, Player, PlayerStatsEntry, Roster, ScheduleGame, TrendingEntry, TrendingPlayer, TrendingType, User } from "./types.js";
+import type { DepthChart, FantasyPosition, League, MatchupEntry, NflState, NflTeam, Player, PlayerStatsEntry, Roster, RosterPercentages, ScheduleGame, Transaction, TrendingEntry, TrendingPlayer, TrendingType, User } from "./types.js";
 
 const PLAYERS_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const SLEEPER_API = "https://api.sleeper.app/v1";
@@ -143,6 +143,14 @@ export class SleeperClient {
         return matchupPairs;
     }
 
+    public async getPlayoffPicture(leagueId: string) {
+        return this.get(`league/${leagueId}/winners_bracket`);
+    }
+
+    public async getLeagueTransactions(leagueId: string, week: number): Promise<Transaction[]> {
+        return this.get<Transaction[]>(`league/${leagueId}/transactions/${week}`);
+    }
+
     // Private, undocumented endpoints.
 
 
@@ -166,8 +174,8 @@ export class SleeperClient {
         return this.get<Record<string, PlayerStatsEntry>>(`projections/nfl/player/${playerId}?season_type=${seasonType}&season=${season}&grouping=week`, SLEEPER_PRIVATE_API);
     }
 
-    // public async getResearch(seasonType = "regular", season: number, week: number) {
-    //     return this.get(`players/nfl/research/${seasonType}/${season}/${week}`, SLEEPER_PRIVATE_API);
-    // }
+    public async getRosterPercentages(seasonType = "regular", season: number, week: number): Promise<Record<string, RosterPercentages>> {
+        return this.get<Record<string, RosterPercentages>>(`players/nfl/research/${seasonType}/${season}/${week}`, SLEEPER_PRIVATE_API);
+    }
 
 }

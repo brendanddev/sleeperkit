@@ -161,3 +161,40 @@ export interface ScheduleGame {
     home: NflTeam;
     away: NflTeam;
 }
+
+export type Stats = Record<string, number>;
+
+// A player object embedded inside the stats endpoint.
+export interface EmbeddedPlayer {
+    first_name: string;
+    last_name: string;
+    position: FantasyPosition;
+    fantasy_positions: FantasyPosition[];
+    team: NflTeam;
+    years_exp: number;
+    news_updated: number;
+    injury_body_part: string;
+    injury_notes: string;
+    injury_start_date: string | null;
+    injury_status: string | null;
+}
+
+export interface PlayerStatsEntry {
+    player_id: string;
+    team: NflTeam | null;
+    status: string | null;
+    date: string | null;
+    stats: Stats;
+    category: "stat" | "proj";
+    last_modified: number | null;
+    week: number | null;
+    sport: string;
+    season: string;
+    season_type: string;
+    player?: EmbeddedPlayer;
+    company: string | null;
+    opponent: string | null;
+    updated_at: number;
+    game_id: string | null;
+    is_away_team?: boolean;
+}
